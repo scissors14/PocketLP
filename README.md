@@ -4,6 +4,8 @@
 
 ![Portfolio](marketing/store/shot-1-portfolio.png)
 
+**Community:** [Discord &amp; channel map](https://scissors14.github.io/PocketLP/discord.html) · [GitHub Issues](https://github.com/scissors14/PocketLP/issues) · **Live demo:** https://scissors14.github.io/PocketLP/
+
 > Not affiliated with or endorsed by Uniswap Labs. Informational only — not financial or tax advice.
 
 ## Features
