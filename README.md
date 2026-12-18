@@ -1,5 +1,7 @@
 # Pocket LP
 
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/scissors14/PocketLP?include_prereleases&sort=semver)](https://github.com/scissors14/PocketLP/releases) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/Vt6su2yw2r) [![Changelog](https://img.shields.io/badge/changelog-v0.1.0-informational)](CHANGELOG.md)
+
 **Pocket LP** is a read-only, mobile-friendly Uniswap liquidity-provider tracker: it finds your Uniswap v3 & v4 positions across 33 chains automatically, values them in **USD and satoshis**, and tells you when collecting fees actually beats gas.
 
 ![Portfolio](marketing/store/shot-1-portfolio.png)
