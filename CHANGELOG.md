@@ -3,6 +3,16 @@
 All notable changes to Pocket LP are documented here. Format: [Keep a Changelog](https://keepachangelog.com/),
 versioning: [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-18
+
+### Fixed
+- v3 position fee reads are pinned to a single block per snapshot — stops the transient zero / $568 glitch fee readings on the Polygon WPOL pools.
+- Phantom fee claims removed: WPOL/WETH and WPOL/WBTC (Polygon) now show $0 collected (verified: no `Collect` events on-chain); "need review" flags cleared.
+- History: glitch fee drops no longer counted as claims; large openings (>= $100) now appear as large deposits; pre-tracking Polygon deposits backfilled from on-chain `IncreaseLiquidity` events (USDC/WETH 2026-11-30, WPOL/WETH + WPOL/WBTC 2026-12-02).
+
+### Added
+- Hourly GitHub Pages snapshot auto-publish from the tracker PC.
+
 ## [0.1.1] - 2026-12-18
 
 ### Added
