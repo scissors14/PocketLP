@@ -3,6 +3,13 @@
 All notable changes to Pocket LP are documented here. Format: [Keep a Changelog](https://keepachangelog.com/),
 versioning: [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-18
+
+### Added
+- **Telegram alert relay** — the hourly tracker now pushes the digest to Telegram (out-of-range / back-in-range,
+  collect-fees-now, IL and refresh failures) whenever the alert set changes. Bot token + chat id live in a local
+  `telegram_config.json` that is never committed.
+
 ## [0.1.0] - 2026-12-18
 
 Public beta — first open-source release.
@@ -30,4 +37,5 @@ Public beta — first open-source release.
 - Flow-adjusted charts chain-link from raw previous value (no more ratio drift).
 - Mobile layout down to 360 px; advisor/history rows stack cleanly.
 
+[0.1.1]: https://github.com/scissors14/PocketLP/releases/tag/v0.1.1
 [0.1.0]: https://github.com/scissors14/PocketLP/releases/tag/v0.1.0

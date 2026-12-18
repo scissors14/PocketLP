@@ -9,6 +9,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import urllib.request
 
 PROJ = pathlib.Path(__file__).resolve().parent
 REPORT = pathlib.Path.home() / "uniswap_latest_report.md"
@@ -70,6 +71,29 @@ def claim_alert_delta():
     except Exception:  # noqa: BLE001
         pass
     return lines
+
+
+TG_CFG = PROJ / "telegram_config.json"
+
+
+def tg_send(text: str) -> None:
+    """Best-effort push of the digest to Telegram (token + chat id live in telegram_config.json)."""
+    try:
+        cfg = json.loads(TG_CFG.read_text(encoding="utf8"))
+        tok, cid = cfg.get("bot_token"), cfg.get("chat_id")
+        if not tok or not cid:
+            return
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{tok}/sendMessage",
+            data=json.dumps({"chat_id": cid, "text": text[:4000], "disable_web_page_preview": True}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        urllib.request.urlopen(req, timeout=20).read()
+    except Exception as e:  # never break the tracker run because Telegram is unreachable
+        try:
+            print(f"telegram send failed: {e}", file=sys.stderr)
+        except Exception:
+            pass
 
 
 def main() -> None:
@@ -141,6 +165,7 @@ def main() -> None:
         lines += claim_lines
         if rf_note:
             lines.append(rf_note)
+        tg_send("Pocket LP · Uniswap tracker\n" + "\n".join(lines))
         print("\n".join(lines))
     # unchanged -> no output -> nothing delivered
 
